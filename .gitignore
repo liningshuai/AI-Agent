@@ -1,0 +1,48 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+
+# Node / frontend
+node_modules/
+.next/
+dist/
+build/
+coverage/
+
+# Env / secrets
+.env
+.env.local
+.env.*.local
+
+# Logs / runtime
+*.log
+logs/
+tmp/
+temp/
+
+# Project-specific generated files
+code/.tmp_openmaic/
+code/backend/.venv/
+code/backend/.pytest_cache/
+code/backend/.ruff_cache/
+code/OpenMAIC-main/node_modules/
+code/OpenMAIC-main/.next/
+

@@ -1,0 +1,44 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Knowledge Service Tool",
+    "version": "0.1.0",
+    "description": "Tool contract for retrieving course knowledge nodes and related snippets."
+  },
+  "paths": {
+    "/api/v1/knowledge/query": {
+      "post": {
+        "operationId": "queryKnowledge",
+        "summary": "Query course knowledge",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "course_id": {
+                    "type": "string"
+                  },
+                  "query": {
+                    "type": "string"
+                  },
+                  "top_k": {
+                    "type": "integer",
+                    "default": 5
+                  }
+                },
+                "required": ["course_id", "query"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Knowledge query results"
+          }
+        }
+      }
+    }
+  }
+}

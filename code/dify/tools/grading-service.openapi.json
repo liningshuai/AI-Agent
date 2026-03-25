@@ -1,0 +1,43 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Grading Service Tool",
+    "version": "0.1.0",
+    "description": "Tool contract for grading summaries and annotation-oriented feedback."
+  },
+  "paths": {
+    "/api/v1/grading/grade": {
+      "post": {
+        "operationId": "gradeSubmission",
+        "summary": "Grade a submission",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "assignment_id": {
+                    "type": "string"
+                  },
+                  "student_id": {
+                    "type": "string"
+                  },
+                  "submission_id": {
+                    "type": "string"
+                  }
+                },
+                "required": ["assignment_id", "student_id", "submission_id"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Structured grading result"
+          }
+        }
+      }
+    }
+  }
+}

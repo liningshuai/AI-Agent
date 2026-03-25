@@ -1,0 +1,25 @@
+app:
+  name: exercise-agent
+  type: agent
+  description: Recommends or generates incremental exercises based on weak knowledge points.
+
+binding:
+  orchestrator: dify
+  asset_owner: member-2
+
+inputs:
+  student_id: string
+  course_id: string
+  weak_points: array
+  target_difficulty: string
+
+tools:
+  - knowledge-service
+  - exercise-service
+  - analytics-service
+
+outputs:
+  exercises: array
+  answer_keys: array
+  explanations: array
+  recommendation_reason: string

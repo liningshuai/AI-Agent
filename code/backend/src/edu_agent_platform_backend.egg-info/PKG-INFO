@@ -1,0 +1,89 @@
+Metadata-Version: 2.4
+Name: edu-agent-platform-backend
+Version: 0.1.0
+Summary: Backend scaffold for the cross-course AI agent education platform.
+Requires-Python: >=3.12
+Description-Content-Type: text/markdown
+Requires-Dist: fastapi>=0.116.1
+Requires-Dist: httpx>=0.28.1
+Requires-Dist: orjson>=3.11.3
+Requires-Dist: pydantic-settings>=2.11.0
+Requires-Dist: python-multipart>=0.0.20
+Requires-Dist: structlog>=25.4.0
+Requires-Dist: uvicorn[standard]>=0.35.0
+Provides-Extra: dev
+Requires-Dist: pytest>=8.4.2; extra == "dev"
+Requires-Dist: pytest-asyncio>=1.2.0; extra == "dev"
+Requires-Dist: ruff>=0.13.1; extra == "dev"
+
+# Edu Agent Platform Backend
+
+This folder contains the initial Python backend scaffold for the competition project.
+
+## Stack
+
+- Python 3.12
+- `uv` for environment and dependency management
+- FastAPI for service APIs
+- One `uv`-managed monorepo for the initial implementation stage
+
+## Service Layout
+
+- `gateway`
+- `platform_adapter`
+- `agent_studio`
+- `agent_runtime`
+- `knowledge`
+- `assignment`
+- `grading`
+- `analytics`
+- `exercise`
+- `classroom`
+
+## Quick Start
+
+```powershell
+cd backend
+uv sync --python 3.12 --extra dev
+```
+
+Run a single service:
+
+```powershell
+uv run python -m uvicorn edu_agent_platform.services.gateway.main:app --reload --port 8000
+uv run python -m uvicorn edu_agent_platform.services.grading.main:app --reload --port 8006
+uv run python -m uvicorn edu_agent_platform.services.classroom.main:app --reload --port 8009
+```
+
+Run tests:
+
+```powershell
+uv run pytest
+```
+
+Run lint:
+
+```powershell
+uv run ruff check .
+```
+
+## Infrastructure
+
+The scaffold includes `docker-compose.infrastructure.yml` for local middleware:
+
+- PostgreSQL
+- Redis
+- RabbitMQ
+- MinIO
+
+Bring them up with:
+
+```powershell
+docker compose -f docker-compose.infrastructure.yml up -d
+```
+
+## Notes
+
+- `classroom` is the future bridge service for integrating OpenMAIC.
+- The current endpoints are scaffold-level placeholders so the team can split work immediately.
+- The next step should be database schema design plus concrete API contracts per module.

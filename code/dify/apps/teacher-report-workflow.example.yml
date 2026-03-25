@@ -1,0 +1,23 @@
+app:
+  name: teacher-report-workflow
+  type: workflow
+  description: Generates class insights and intervention suggestions for teachers.
+
+binding:
+  orchestrator: dify
+  asset_owner: member-2
+
+inputs:
+  course_id: string
+  class_id: string
+  report_scope: string
+
+tools:
+  - analytics-service
+  - knowledge-service
+
+outputs:
+  report_summary: string
+  common_errors: array
+  intervention_suggestions: array
+  risk_students: array

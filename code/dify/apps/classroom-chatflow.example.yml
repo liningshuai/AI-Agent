@@ -1,0 +1,30 @@
+app:
+  name: classroom-chatflow
+  type: chatflow
+  description: Classroom orchestration flow for OpenMAIC-backed interactive sessions.
+
+binding:
+  orchestrator: dify
+  bridge_service: classroom-service
+  rendering_runtime: openmaic
+  asset_owner: member-2
+
+default_inputs:
+  scene_mode: qa
+  rendering: openmaic
+  course_id: ""
+
+tools:
+  - knowledge-service
+  - grading-service
+  - analytics-service
+
+output_contract:
+  speaker: string
+  utterance: string
+  scene_actions: array
+  whiteboard_actions: array
+  knowledge_tags: array
+
+prompt_assets:
+  system_prompt: code/dify/prompts/classroom-system.prompt.md

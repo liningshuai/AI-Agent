@@ -1,0 +1,31 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Analytics Service Tool",
+    "version": "0.1.0",
+    "description": "Tool contract for student profiles, risks, and class-level insights."
+  },
+  "paths": {
+    "/api/v1/analytics/profile": {
+      "get": {
+        "operationId": "getStudentProfile",
+        "summary": "Get a student's current learning profile",
+        "parameters": [
+          {
+            "name": "student_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Student profile result"
+          }
+        }
+      }
+    }
+  }
+}

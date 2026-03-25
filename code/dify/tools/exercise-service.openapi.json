@@ -1,0 +1,47 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Exercise Service Tool",
+    "version": "0.1.0",
+    "description": "Tool contract for recommending or generating targeted exercises."
+  },
+  "paths": {
+    "/api/v1/exercise/recommend": {
+      "post": {
+        "operationId": "recommendExercise",
+        "summary": "Recommend or generate exercises",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "student_id": {
+                    "type": "string"
+                  },
+                  "knowledge_points": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "recommended_count": {
+                    "type": "integer",
+                    "default": 3
+                  }
+                },
+                "required": ["student_id", "knowledge_points"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Exercise recommendation result"
+          }
+        }
+      }
+    }
+  }
+}
