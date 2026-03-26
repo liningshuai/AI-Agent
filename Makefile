@@ -3,12 +3,15 @@ SHELL := powershell.exe
 
 SERVICE ?= gateway
 
-.PHONY: help infra-up infra-down backend-sync backend-test backend-lint backend-check backend-run backend-gateway backend-grading backend-classroom openmaic-dev
+.PHONY: help infra-up infra-down dify-up dify-down dify-ps backend-sync backend-test backend-lint backend-check backend-run backend-gateway backend-grading backend-classroom openmaic-dev
 
 help:
 	Write-Host "Available targets:"
 	Write-Host "  make infra-up            # Start PostgreSQL, Redis, RabbitMQ, MinIO"
 	Write-Host "  make infra-down          # Stop local middleware"
+	Write-Host "  make dify-up             # Start local Dify with Docker Compose"
+	Write-Host "  make dify-down           # Stop local Dify stack"
+	Write-Host "  make dify-ps             # Show local Dify container status"
 	Write-Host "  make backend-sync        # Install backend dependencies with uv"
 	Write-Host "  make backend-test        # Run backend tests"
 	Write-Host "  make backend-lint        # Run backend lint"
@@ -24,6 +27,15 @@ infra-up:
 
 infra-down:
 	powershell -ExecutionPolicy Bypass -File .\scripts\infra-down.ps1
+
+dify-up:
+	powershell -ExecutionPolicy Bypass -File .\scripts\dify-up.ps1
+
+dify-down:
+	powershell -ExecutionPolicy Bypass -File .\scripts\dify-down.ps1
+
+dify-ps:
+	powershell -ExecutionPolicy Bypass -File .\scripts\dify-ps.ps1
 
 backend-sync:
 	Set-Location 'code/backend'; uv sync --python 3.12 --extra dev
@@ -51,4 +63,3 @@ backend-classroom:
 
 openmaic-dev:
 	powershell -ExecutionPolicy Bypass -File .\scripts\start-openmaic.ps1
-

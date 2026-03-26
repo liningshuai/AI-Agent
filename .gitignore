@@ -45,4 +45,5 @@ code/backend/.pytest_cache/
 code/backend/.ruff_cache/
 code/OpenMAIC-main/node_modules/
 code/OpenMAIC-main/.next/
-
+infra/dify/source/
+infra/dify/.env
